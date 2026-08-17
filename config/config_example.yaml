@@ -1,0 +1,45 @@
+# Lavalink Conformity — copy to config/config.yaml (gitignored) and fill in.
+# Env overrides: UISP_URL, UISP_API_KEY, UISP_CRM_URL, UISP_CRM_KEY,
+#                CONFORMITY_ROUTER_USER, CONFORMITY_ROUTER_PASS
+
+server:
+  host: 127.0.0.1
+  port: 8083
+
+data:
+  source: auto             # auto | uisp | file
+  snapshot_file: data/demo_snapshot.json
+
+uisp:
+  url: ""                  # https://uisp.example.com
+  api_key: ""
+  verify_ssl: true
+
+crm:
+  url: ""                  # https://uisp.example.com/crm
+  app_key: ""
+
+routers:
+  # Customers' own routers also carry role=router in UISP — this regex on the
+  # device NAME picks out actual CRs/DRs (e.g. CR1.RBY.RVW). Empty = all.
+  name_pattern: '\.RVW$'
+  # Provision a dedicated read-only 'conformity' account on every CR/DR.
+  username: conformity
+  password: ""
+  ssh_port: 22
+  rest_port: 443
+  verify_ssl: false        # RouterOS self-signed certs
+  timeout_s: 10
+  overrides: {}
+  # Keyed by the UISP-reported address. 'address' redirects collection to a
+  # different IP (e.g. a core whose API only answers on its mgmt address):
+  #   "10.101.1.1": {kind: routeros, username: audit, password: "..."}
+  #   "203.0.113.2": {kind: routeros, address: "10.101.0.1"}
+
+probes:
+  enabled: false           # router-driven active probes (DHCP discover,
+                           # cross-VLAN reachability, WAN scans)
+  wan_scan_ports: [22, 23, 80, 443, 8080, 8291, 8443]
+
+registry:
+  file: config/prefixes.yaml   # ★ canonical prefix registry (source of truth)

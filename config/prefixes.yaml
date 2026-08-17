@@ -1,0 +1,22 @@
+# ★ canonical prefix registry (source of truth) — demo network
+#
+# Declare parent blocks only; child subnets are discovered from the routers
+# and classified by the interface carrying them.
+blocks:
+  - prefix: 203.0.113.0/24
+    kind: public
+    note: primary public allocation
+  - prefix: 10.201.0.0/16
+    kind: private
+    note: RFC1918 customer legs
+  - prefix: 10.101.0.0/16
+    kind: private
+    note: infrastructure management
+static:
+  - ip: 203.0.113.5
+    owner: mail relay
+# Upstream/provider space — not ours, out of audit scope. (Interfaces named
+# *transit*/*upstream*/*wan* are excluded automatically; list prefixes here
+# for anything else.)
+ignore_prefixes: []
+#  - 198.51.100.0/30

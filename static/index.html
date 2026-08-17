@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lavalink Conformity</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔎</text></svg>">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div id="brand">
+      <div id="logo">🔎</div>
+      <div id="brand-text">
+        <h1>Conformity</h1>
+        <div id="subtitle">topology · IPAM · network audit</div>
+      </div>
+      <button id="run-btn" title="Collect + audit now">Run audit</button>
+    </div>
+
+    <div id="stats-row">
+      <div class="stat"><div class="stat-num" id="stat-routers">–</div><div class="stat-label">routers</div></div>
+      <div class="stat"><div class="stat-num" id="stat-findings">–</div><div class="stat-label">findings</div></div>
+      <div class="stat"><div class="stat-num" id="stat-crit">–</div><div class="stat-label">critical</div></div>
+      <div class="stat"><div class="stat-num" id="stat-rogues">–</div><div class="stat-label">rogue IPs</div></div>
+    </div>
+
+    <div id="tabs">
+      <button class="tab active" data-tab="findings">Findings</button>
+      <button class="tab" data-tab="pools">Pools</button>
+      <button class="tab" data-tab="health">Health</button>
+    </div>
+
+    <div class="tab-panel active" id="panel-findings">
+      <div id="findings-toolbar">
+        <button class="chip sev-filter active" data-sev="all">all</button>
+        <button class="chip sev-filter" data-sev="crit">crit</button>
+        <button class="chip sev-filter" data-sev="warn">warn</button>
+        <label id="acked-toggle"><input type="checkbox" id="show-acked"> show acked</label>
+      </div>
+      <div id="findings-list"></div>
+    </div>
+
+    <div class="tab-panel" id="panel-pools">
+      <div id="pools-list"></div>
+    </div>
+
+    <div class="tab-panel" id="panel-health">
+      <div id="health-body"></div>
+    </div>
+
+    <div id="foot">
+      <span id="src-badge">–</span>
+      <span id="ts-label"></span>
+    </div>
+  </aside>
+
+  <main id="canvas-wrap">
+    <div id="view-chips">
+      <button class="chip view-chip active" data-view="topo">Topology</button>
+      <button class="chip view-chip" data-view="ipam">Address map</button>
+    </div>
+    <div id="topo-view"><svg id="topo"></svg></div>
+    <div id="ipam-view" hidden>
+      <div id="ipam-legend"></div>
+      <div id="ipam-pools"></div>
+    </div>
+    <div id="detail-card" hidden></div>
+    <div id="cell-tip" hidden></div>
+    <div id="loading">
+      <div class="spinner"></div>
+      <div id="loading-msg">Loading network state…</div>
+    </div>
+  </main>
+</div>
+<div id="toast"></div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

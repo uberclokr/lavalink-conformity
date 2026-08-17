@@ -1,0 +1,6 @@
+flask>=2.3
+requests>=2.31
+PyYAML>=6.0
+paramiko>=3.4
+librouteros>=3.2
+pytest>=7.4
